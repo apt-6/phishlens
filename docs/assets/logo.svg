@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PHISHLENS lens mark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0b09"/>
+      <stop offset="1" stop-color="#191510"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0cc86"/>
+      <stop offset="1" stop-color="#c08a2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="186" fill="none" stroke="#d9a441" stroke-width="22"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="#7a5a22" stroke-width="13"/>
+  <line x1="256" y1="34" x2="256" y2="58" stroke="#d9a441" stroke-width="10" stroke-linecap="round"/>
+  <line x1="256" y1="454" x2="256" y2="478" stroke="#d9a441" stroke-width="10" stroke-linecap="round"/>
+  <line x1="34" y1="256" x2="58" y2="256" stroke="#d9a441" stroke-width="10" stroke-linecap="round"/>
+  <line x1="454" y1="256" x2="478" y2="256" stroke="#d9a441" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 168 196 A 118 118 0 0 1 216 148" fill="none" stroke="#f0cc86" stroke-width="10" stroke-linecap="round"/>
+  <line x1="128" y1="384" x2="384" y2="128" stroke="#352f26" stroke-width="5"/>
+  <circle cx="256" cy="256" r="58" fill="url(#iris)"/>
+  <circle cx="256" cy="256" r="24" fill="#0c0b09"/>
+  <circle cx="243" cy="241" r="7" fill="#f7e6bf" opacity="0.85"/>
+</svg>

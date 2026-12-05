@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHISHLENS — read URLs like a machine</title>
+  <meta name="description" content="A private, in-browser URL threat inspector. Decomposes a link, decodes lookalike hosts, and explains every risk signal. Nothing leaves your device.">
+  <link rel="canonical" href="https://apt-6.github.io/phishlens/">
+  <meta property="og:title" content="PHISHLENS — read URLs like a machine">
+  <meta property="og:description" content="Decompose a link, decode lookalike hosts, and see every phishing signal explained. Runs entirely in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apt-6.github.io/phishlens/">
+  <meta property="og:image" content="https://apt-6.github.io/phishlens/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="PHISHLENS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PHISHLENS — read URLs like a machine">
+  <meta name="twitter:description" content="Decompose a link, decode lookalike hosts, and see every phishing signal explained. Runs entirely in your browser.">
+  <meta name="twitter:image" content="https://apt-6.github.io/phishlens/assets/og.png">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a0908">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-lens" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+        <circle cx="11" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+        <path d="m16.4 16.4 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="i-critical" viewBox="0 0 24 24">
+        <path d="M8.4 2.5h7.2l5.9 5.9v7.2l-5.9 5.9H8.4l-5.9-5.9V8.4z" fill="none" stroke="currentColor" stroke-width="1.7"></path>
+        <path d="M12 7.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="12" cy="16.6" r="1.2" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="i-high" viewBox="0 0 24 24">
+        <path d="M12 3 22 21H2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+        <path d="M12 9.5v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="12" cy="17.2" r="1.1" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="i-medium" viewBox="0 0 24 24">
+        <path d="M12 2.8 21.2 12 12 21.2 2.8 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+        <path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="12" cy="16" r="1.1" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="i-low" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+        <path d="M12 7.5V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="12" cy="16.4" r="1.1" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+        <path d="M12 10.5V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="12" cy="7.4" r="1.1" fill="currentColor"></circle>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+        <path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+        <path d="m7.5 10 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M4.5 20.5h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4.5 6.5h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+        <path d="M9 6.5V4.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v1.7" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M6.5 6.5 7.6 20a1.5 1.5 0 0 0 1.5 1.4h5.8a1.5 1.5 0 0 0 1.5-1.4l1.1-13.5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+        <path d="M10 10.5v6.5M14 10.5v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 2.5 20 6v6c0 5-3.4 8.3-8 9.5C7.4 20.3 4 17 4 12V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+        <path d="m8.5 12 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./" aria-label="PHISHLENS home">
+        <img src="assets/logo.svg" width="34" height="34" alt="">
+        <span class="wordmark">PHISHLENS</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-org">Onionvuln-Ai</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#inspect" id="tab-inspect" class="tab is-active" aria-current="page">Inspect</a>
+        <a href="#batch" id="tab-batch" class="tab">Batch</a>
+        <a href="#about" id="tab-about" class="tab">About</a>
+        <a class="nav-github" href="https://github.com/apt-6/phishlens" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="panel is-active" id="panel-inspect" aria-labelledby="inspect-title">
+      <div class="wrap hero">
+        <p class="kicker">URL threat inspector · runs in your browser</p>
+        <h1 id="inspect-title">Read a link the way a <span class="accent">machine</span> does.</h1>
+        <p class="lede">Paste any address. PHISHLENS splits it into its real parts, decodes lookalike hosts, and explains every signal it finds. No network requests, no uploads, no storage.</p>
+
+        <form class="url-form" id="url-form" autocomplete="off">
+          <label class="sr-only" for="url">URL to inspect</label>
+          <div class="url-field">
+            <svg class="url-icon" width="20" height="20" aria-hidden="true"><use href="#i-lens"></use></svg>
+            <input id="url" name="url" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com/login?next=…">
+            <button type="button" class="icon-btn" id="url-clear" aria-label="Clear" hidden>&times;</button>
+          </div>
+          <button type="submit" class="btn btn-amber">Inspect</button>
+        </form>
+
+        <div class="samples" id="samples" aria-label="Example URLs">
+          <span class="samples-label">Try:</span>
+          <button type="button" class="sample" data-url="https://www.paypal.com/signin">legitimate</button>
+          <button type="button" class="sample" data-url="https://paypal.com.secure-login.example/verify?session=1">subdomain trick</button>
+          <button type="button" class="sample" data-url="https://раураӏ.com/login">lookalike letters</button>
+          <button type="button" class="sample" data-url="https://paypa1.com/account/update">typosquat</button>
+          <button type="button" class="sample" data-url="https://bit.ly/3xYzAbC">shortened</button>
+        </div>
+      </div>
+
+      <div class="wrap result" id="result" hidden>
+        <div class="verdict-card" id="verdict-card">
+          <div class="gauge" role="img" aria-labelledby="verdict-label">
+            <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+              <circle cx="64" cy="64" r="54" fill="none" stroke="#23211d" stroke-width="10"></circle>
+              <circle id="gauge-arc" cx="64" cy="64" r="54" fill="none" stroke="#d9a441" stroke-width="10"
+                      stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29"
+                      transform="rotate(-90 64 64)"></circle>
+            </svg>
+            <div class="gauge-value"><span id="score-value">0</span><small>/100</small></div>
+          </div>
+          <div class="verdict-copy">
+            <p class="verdict-label" id="verdict-label">clean</p>
+            <p class="verdict-host" id="verdict-host">example.com</p>
+            <p class="verdict-note" id="verdict-note"></p>
+          </div>
+          <dl class="verdict-meta">
+            <div><dt>Registrable domain</dt><dd id="meta-domain">—</dd></div>
+            <div><dt>Scheme</dt><dd id="meta-scheme">—</dd></div>
+            <div><dt>Findings</dt><dd id="finding-count">0</dd></div>
+          </dl>
+        </div>
+
+        <section class="block" aria-labelledby="anatomy-title">
+          <h2 id="anatomy-title">Anatomy</h2>
+          <p class="anatomy" id="url-anatomy"></p>
+          <p class="legend">
+            <span class="lg lg-scheme">scheme</span>
+            <span class="lg lg-user">userinfo</span>
+            <span class="lg lg-host">host</span>
+            <span class="lg lg-domain">registrable domain</span>
+            <span class="lg lg-port">port</span>
+            <span class="lg lg-path">path</span>
+            <span class="lg lg-query">query</span>
+          </p>
+        </section>
+
+        <section class="block" aria-labelledby="host-title">
+          <h2 id="host-title">Host</h2>
+          <div class="host-chain" id="host-chain" aria-label="Host labels"></div>
+          <div class="host-display" id="display-host" hidden>
+            <p><span class="mini-label">Displays as</span> <span class="mono" id="display-host-value"></span></p>
+            <p><span class="mini-label">Looks like</span> <span class="mono" id="skeleton-host-value"></span></p>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="findings-title">
+          <h2 id="findings-title">Findings</h2>
+          <ul class="findings" id="findings"></ul>
+        </section>
+      </div>
+
+      <div class="wrap states" id="states">
+        <div class="empty" id="empty">
+          <p class="empty-title">Nothing to report yet.</p>
+          <p>Paste an address above. Everything is analysed locally, and the page never contacts the URL you enter.</p>
+        </div>
+        <div class="error" id="error" hidden>
+          <p class="empty-title" id="error-title">That is not a valid URL.</p>
+          <p id="error-detail">Check the scheme and the host and try again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-batch" aria-labelledby="batch-title" hidden>
+      <div class="wrap hero">
+        <p class="kicker">Batch mode</p>
+        <h1 id="batch-title">Check a <span class="accent">list</span> at once.</h1>
+        <p class="lede">One URL per line. Blank lines and <code># comments</code> are ignored, duplicates are collapsed, and results are sorted by risk.</p>
+      </div>
+      <div class="wrap">
+        <label class="sr-only" for="batch-input">URLs, one per line</label>
+        <textarea id="batch-input" class="batch-input" rows="8" spellcheck="false" placeholder="https://example.com/&#10;https://paypa1.com/login&#10;https://bit.ly/3xYzAbC"></textarea>
+        <div class="batch-actions">
+          <button type="button" class="btn btn-amber" id="batch-run">Inspect all</button>
+          <button type="button" class="btn" id="batch-clear"><svg width="16" height="16" aria-hidden="true"><use href="#i-trash"></use></svg> Clear</button>
+          <button type="button" class="btn" id="batch-export-csv" disabled><svg width="16" height="16" aria-hidden="true"><use href="#i-download"></use></svg> CSV</button>
+          <button type="button" class="btn" id="batch-export-json" disabled><svg width="16" height="16" aria-hidden="true"><use href="#i-download"></use></svg> JSON</button>
+          <button type="button" class="btn" id="batch-copy" disabled><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"></use></svg> Copy table</button>
+        </div>
+        <p class="batch-summary" id="batch-summary" aria-live="polite"></p>
+        <div class="batch-table-wrap" id="batch-table-wrap" hidden>
+          <table class="batch-table">
+            <thead>
+              <tr><th scope="col">Risk</th><th scope="col">Verdict</th><th scope="col">URL</th><th scope="col">Domain</th><th scope="col">Signals</th></tr>
+            </thead>
+            <tbody id="batch-results"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="batch-empty">
+          <p class="empty-title">No list yet.</p>
+          <p>Paste a list above and run the batch. Nothing is sent anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-about" aria-labelledby="about-title" hidden>
+      <div class="wrap hero">
+        <p class="kicker">About</p>
+        <h1 id="about-title">A second pair of <span class="accent">eyes</span> for links.</h1>
+        <p class="lede">PHISHLENS is a static, offline-capable inspector. It never fetches the URL you paste, so it cannot be used to probe internal hosts or tip off an attacker.</p>
+      </div>
+      <div class="wrap about-grid">
+        <section class="block">
+          <h2>What it checks</h2>
+          <ul class="plain">
+            <li>Scheme abuse: <code>javascript:</code>, <code>data:</code> and friends.</li>
+            <li>Userinfo tricks such as <code>https://paypal.com@evil.example</code>.</li>
+            <li>IP literals, numeric hosts, ports and deeply nested subdomains.</li>
+            <li>Mixed alphabets, homoglyphs, punycode, invisible and bidirectional characters.</li>
+            <li>Brand names outside the registrable domain, and typosquats of known brands.</li>
+            <li>High-abuse TLDs, shorteners, executable downloads, redirect and nested-URL parameters.</li>
+          </ul>
+        </section>
+        <section class="block">
+          <h2>Scoring</h2>
+          <p>Each signal carries a severity. The score is the sum of the weights, capped at 100.</p>
+          <table class="score-table">
+            <thead><tr><th scope="col">Severity</th><th scope="col">Weight</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sev sev-critical"><svg width="14" height="14" aria-hidden="true"><use href="#i-critical"></use></svg> critical</span></td><td>40</td></tr>
+              <tr><td><span class="sev sev-high"><svg width="14" height="14" aria-hidden="true"><use href="#i-high"></use></svg> high</span></td><td>25</td></tr>
+              <tr><td><span class="sev sev-medium"><svg width="14" height="14" aria-hidden="true"><use href="#i-medium"></use></svg> medium</span></td><td>15</td></tr>
+              <tr><td><span class="sev sev-low"><svg width="14" height="14" aria-hidden="true"><use href="#i-low"></use></svg> low</span></td><td>5</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">Bands: 0–19 clean · 20–44 caution · 45–69 suspicious · 70–100 danger.</p>
+        </section>
+        <section class="block">
+          <h2>What it cannot do</h2>
+          <p>It does not check reputation lists, certificates, page content or whether a domain was registered yesterday. A clean score means “no structural red flags”, not “safe”. Treat it as one input, alongside your own judgement.</p>
+        </section>
+        <section class="block">
+          <h2>Privacy</h2>
+          <p>No cookies, no storage, no analytics, no third-party fonts. The only outbound links on this page are to the project's GitHub repository, and only when you click them.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand"><strong>PHISHLENS</strong> is an <a href="https://github.com/apt-6">apt-6</a> project by Onionvuln-Ai.</p>
+      <p class="muted">Defensive tooling. Scores are heuristic, not a guarantee. <a href="https://github.com/apt-6/phishlens#readme">Read the docs</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap noscript"><p>PHISHLENS needs JavaScript to analyse URLs locally. Nothing is ever uploaded, but the inspector cannot run without it.</p></div>
+  </noscript>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
