@@ -6,6 +6,9 @@ A private, in-browser URL threat inspector for phishing triage.
 **Use it: https://apt-6.github.io/phishlens/**
 
 [![validate](https://github.com/apt-6/phishlens/actions/workflows/validate.yml/badge.svg)](https://github.com/apt-6/phishlens/actions/workflows/validate.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-d9a441)](#license)
+[![site: live](https://img.shields.io/badge/site-live-54e3a1)](https://apt-6.github.io/phishlens/)
+[![release](https://img.shields.io/github/v/release/apt-6/phishlens?color=d9a441)](https://github.com/apt-6/phishlens/releases)
 
 ![PHISHLENS](docs/assets/og.png)
 
@@ -18,6 +21,11 @@ parts, decodes lookalike hosts, and explains each signal in one sentence.
 
 It never fetches the URL you paste. That means it cannot be used to probe
 internal hosts, and an attacker is never tipped off by the inspection.
+
+Paste something like
+`https://paypal.com.secure-login.example/verify?token=1` and the page shows why
+that host is not PayPal, which label actually decides the destination, and what
+each flag contributed to the score.
 
 ## Features
 
@@ -95,6 +103,24 @@ imagery.
 The site is static and never contacts the analysed URL. External links use
 `rel="noopener noreferrer"`, a strict CSP allows only same-origin scripts and
 styles, and all user-supplied text is rendered with `textContent`.
+
+## Related
+
+Part of [apt-6](https://github.com/apt-6), local-first tools for people who handle
+sensitive data:
+
+| Project | Reach for it when |
+| --- | --- |
+| [masklog](https://github.com/apt-6/masklog) | you have to share a log but not the secrets in it |
+| [linkclean](https://github.com/apt-6/linkclean) | you have to share a link but not the tracking or tokens |
+| [tools](https://github.com/apt-6/tools) | you want masklog, linkclean, jsonfmt and passgen in one browser page |
+| [atlas](https://github.com/apt-6/atlas) | you need a research resource rather than a utility |
+
+### If PHISHLENS saved you a click
+
+A star is what makes this project findable by the next person who has to triage
+a phishing link. It costs one click:
+**[★ star apt-6/phishlens](https://github.com/apt-6/phishlens)**.
 
 ## License
 
