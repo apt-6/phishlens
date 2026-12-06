@@ -120,9 +120,7 @@ sensitive data:
 
 A star is what makes this project findable by the next person who has to triage
 a phishing link. It costs one click:
-**[
-★
- star apt-6/phishlens](https://github.com/apt-6/phishlens)**.
+**[★ star apt-6/phishlens](https://github.com/apt-6/phishlens)**.
 
 ## License
 
